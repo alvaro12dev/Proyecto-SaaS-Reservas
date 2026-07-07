@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Citas | Admin global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/dashboard.css?v=20260519-6">
+</head>
+
+<body class="pagina-admin-global">
+    <div class="contenedor-panel">
+        <nav class="navbar navbar-expand-lg barra-superior px-3 px-lg-4" aria-label="Navegacion principal del panel">
+            <div class="container-fluid px-0">
+                <a class="navbar-brand d-flex align-items-center gap-3 fw-semibold" href="./dashboard.html">
+                    <span class="marca-logo">SC</span>
+                    <span>SaaS Citas<small class="d-block fw-normal opacity-75">Panel administrador</small></span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false"
+                    aria-label="Mostrar navegación">
+                    <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="dashboardNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 navegacion-propietario">
+                        <li class="nav-item"><a class="nav-link enlace-propietario active d-flex align-items-center gap-2"
+                                href="./admin_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5 2.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0zm3 2a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0zm3-2a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0z" /></svg><span>Admin global</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./dashboard.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z" /></svg><span>Resumen</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./negocios.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M2 10h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm9-9h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-3z" /></svg><span>Negocios</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./servicios_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M2 10h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm9-9h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-3z" /></svg><span>Servicios</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./disponibilidad_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5.5v-9a.5.5 0 0 1 .5.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" /></svg><span>Disponibilidad</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./citas_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M8 7a.5.5 0 0 1 .5.5V9H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V10H6a.5.5 0 0 1 0-1h1.5V7.5A.5.5 0 0 1 8 7z" /><path
+                                        d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z" /></svg><span>Citas</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./estadisticas_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5.5v-9a.5.5 0 0 1 .5.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" /></svg><span>Estadisticas</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./usuarios_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" viewBox="0 0 16 16"><path
+                                        d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" /><path fill-rule="evenodd"
+                                        d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" /></svg><span>Usuarios</span></a></li>
+                    </ul>
+                    <div class="d-flex flex-wrap align-items-center gap-2 acciones-propietario">
+                        <span class="navbar-text small usuario-propietario" id="navbarUser">Cargando sesión...</span>
+                        <a href="./index.html" id="accessButton" class="btn boton-pildora-claro btn-sm">Acceso</a>
+                        <button type="button" id="logoutButton" class="btn boton-pildora-claro btn-sm">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="introduccion-modulo">
+            <h1>Administrador global</h1>
+            <p>Supervisa operacion, usuarios, pagos y actividad general del SaaS desde una sola vista.</p>
+        </section>
+
+        <div id="statusBanner" class="aviso" role="status" aria-live="polite"></div>
+
+        <section class="cuadricula-metricas-admin" id="adminMetricsGrid">
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">U</span><div><p>Usuarios totales</p><strong id="metricTotalUsers">0</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">C</span><div><p>Clientes registrados</p><strong id="metricClients">0</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">P</span><div><p>Propietarios registrados</p><strong id="metricOwners">0</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">N</span><div><p>Negocios activos</p><strong id="metricBusinesses">0</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">T</span><div><p>Citas totales</p><strong id="metricAppointments">0</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">H</span><div><p>Citas de hoy</p><strong id="metricAppointmentsToday">0</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">EUR</span><div><p>Ingresos del mes</p><strong id="metricMonthRevenue">0,00 EUR</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">S</span><div><p>Suscripciones activas</p><strong id="metricSubscriptions">0</strong></div></article>
+            <article class="tarjeta-metrica-admin"><span class="icono-metrica">B</span><div><p>Usuarios bloqueados</p><strong id="metricBlockedUsers">0</strong></div></article>
+        </section>
+
+        <section class="espacio-trabajo">
+            <div class="panel">
+                <div class="cabecera-panel">
+                    <div class="etiqueta-superior">Pagos</div>
+                    <h2 class="titulo-panel">Pagos recientes</h2>
+                    <p class="texto-panel">Ultimos cobros registrados en la plataforma.</p>
+                </div>
+                <div class="cuerpo-panel">
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Plan</th>
+                                    <th>Estado</th>
+                                    <th>Importe</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentPaymentsBody">
+                                <tr><td colspan="5" class="text-muted">Cargando pagos...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="usuariosPanel">
+                <div class="cabecera-panel">
+                    <div class="etiqueta-superior">Usuarios</div>
+                    <h2 class="titulo-panel">Gestión global de usuarios</h2>
+                    <p class="texto-panel">Administra cuentas, roles, estado de acceso, verificacion y planes manuales desde una vista centralizada.</p>
+                </div>
+                <div class="herramientas-panel">
+                    <div class="filtros-usuarios-admin">
+                        <input type="search" id="usersAdminSearch" class="campo" placeholder="Buscar por nombre, usuario o email" aria-label="Buscar usuarios">
+                        <select id="usersAdminRoleFilter" class="selector-campo" aria-label="Filtrar por rol">
+                            <option value="">Todos los roles</option>
+                            <option value="cliente">Cliente</option>
+                            <option value="propietario">Propietario</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <select id="usersAdminStatusFilter" class="selector-campo" aria-label="Filtrar por estado">
+                            <option value="">Todos los estados</option>
+                            <option value="activo">Activo</option>
+                            <option value="bloqueado">Bloqueado</option>
+                            <option value="eliminado">Eliminado</option>
+                        </select>
+                        <button type="button" id="refreshUsersButton" class="btn btn-outline-dark rounded-pill px-4">Actualizar usuarios</button>
+                    </div>
+                    <div id="usersAdminQuickTools" class="mt-3"></div>
+                </div>
+                <div class="cuerpo-panel">
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle tabla-usuarios-admin">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                    <th>Verificacion</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersAdminBody">
+                                <tr><td colspan="6" class="text-muted">Cargando usuarios...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/core.js?v=20260519-1"></script>
+    <script src="./js/users_admin_module.js?v=20260518"></script>
+    <script src="./js/admin_global_panel.js?v=20260518"></script>
+</body>
+
+</html>

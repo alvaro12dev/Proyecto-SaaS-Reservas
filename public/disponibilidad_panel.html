@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Citas | Disponibilidad</title>
+    <!-- Recursos visuales externos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="./css/dashboard.css?v=20260519-6">
+</head>
+
+<body class="pagina-disponibilidad">
+    <div class="contenedor-panel">
+        <!-- Navegacion principal -->
+        <nav class="navbar navbar-expand-lg barra-superior px-3 px-lg-4">
+            <div class="container-fluid px-0">
+                <a class="navbar-brand d-flex align-items-center gap-3 fw-semibold" href="./dashboard.html">
+                    <span class="marca-logo">SC</span>
+                    <span>SaaS Citas<small class="d-block fw-normal opacity-75">Panel propietario</small></span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false"
+                    aria-label="Mostrar navegación">
+                    <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="dashboardNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 navegacion-propietario">
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./dashboard.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" class="bi bi-house" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z" />
+                                </svg><span>Resumen</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./negocios.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" class="bi bi-ui-checks-grid" viewBox="0 0 16 16">
+                                    <path
+                                        d="M2 10h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm9-9h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-3zm0-10a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2h-3zM2 9a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H2zm7 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3zM0 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm5.354.854a.5.5 0 1 0-.708-.708L3 3.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0l2-2z" />
+                                </svg><span>Negocios</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./servicios_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" class="bi bi-ui-checks-grid" viewBox="0 0 16 16">
+                                    <path
+                                        d="M2 10h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm9-9h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-3zm0-10a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2h-3zM2 9a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H2zm7 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3zM0 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm5.354.854a.5.5 0 1 0-.708-.708L3 3.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0l2-2z" />
+                                </svg><span>Servicios</span></a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./disponibilidad_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+                                    <path
+                                        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5.5v-9a.5.5 0 0 1 .5.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" />
+                                    <path
+                                        d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+                                </svg><span>Disponibilidad</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./citas_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" class="bi bi-calendar-plus" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 7a.5.5 0 0 1 .5.5V9H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V10H6a.5.5 0 0 1 0-1h1.5V7.5A.5.5 0 0 1 8 7z" />
+                                    <path
+                                        d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z" />
+                                </svg><span>Citas</span></a></li>
+
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./estadisticas_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+                                    <path
+                                        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5.5v-9a.5.5 0 0 1 .5.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" />
+                                    <path
+                                        d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+                                </svg><span>Estadísticas</span></a></li>
+                    </ul>
+                    <div class="d-flex flex-wrap align-items-center gap-2 acciones-propietario">
+                        <span class="navbar-text small usuario-propietario" id="navbarUser">Cargando sesión...</span>
+                        <a href="./index.html" id="accessButton" class="btn boton-pildora-claro btn-sm">Acceso</a>
+                        <button type="button" id="logoutButton" class="btn boton-pildora-claro btn-sm">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="introduccion-modulo">
+            <h1>Disponibilidad</h1>
+            <p>Configura Días y tramos horarios para controlar cuando se pueden reservar citas.</p>
+        </section>
+
+        <!-- Resumen rápido del panel -->
+        <section class="cuadricula-cabecera" id="top">
+            <aside class="d-grid gap-3">
+                <section class="tarjeta-resumen">
+                    <div class="etiqueta-resumen">Negocios</div>
+                    <div class="valor-resumen" id="businessCount">0</div>
+                    <p class="texto-ayuda mb-0">Total de negocios creados.</p>
+                </section>
+                <section class="tarjeta-resumen">
+                    <div class="etiqueta-resumen">Servicios del negocio</div>
+                    <div class="valor-resumen" id="serviceCount">0</div>
+                    <p class="texto-ayuda mb-0">Servicios del negocio que tienes seleccionado.</p>
+                </section>
+                <section class="tarjeta-resumen">
+                    <div class="etiqueta-resumen">Citas del filtro</div>
+                    <div class="valor-resumen" id="appointmentCount">0</div>
+                    <p class="texto-ayuda mb-0">Resultado segun fecha y negocio activo.</p>
+                </section>
+                <section class="tarjeta-resumen">
+                    <div class="etiqueta-resumen">Negocio activo</div>
+                    <div class="valor-resumen fs-3" id="selectedBusinessName">Ninguno</div>
+                    <!-- Selector rápido: sincronizado con el selector del panel de servicios -->
+                    <select id="businessSelectorTop" class="selector-campo mb-2" aria-label="Seleccionar negocio activo">
+                        <option value="">Selecciona un negocio</option>
+                    </select>
+                    <p class="texto-ayuda mb-0" id="selectedBusinessMeta">Selecciona un negocio para filtrar sus servicios.
+                    </p>
+                </section>
+
+                
+            </aside>
+        </section>
+
+        <!-- Mensajes de éxito/error -->
+        <div id="statusBanner" class="aviso" role="status" aria-live="polite"></div>
+
+        <!-- Gestión de negocios y servicios -->
+        <section class="espacio-trabajo">
+            <div class="panel" id="negociosPanel">
+                <div class="cabecera-panel">
+                    <div class="etiqueta-superior">Panel de negocios</div>
+                    <h2 class="titulo-panel">Tus negocios en una vista clara</h2>
+                    <p class="texto-panel">Crea negocios, renombralos y elige cual quieres gestionar ahora mismo.</p>
+                </div>
+                <div class="herramientas-panel">
+                    <div class="tarjeta-formulario">
+                        <h3 class="h5 fw-bold mb-2">Nuevo negocio</h3>
+                        <p class="texto-ayuda mb-3">Empieza con el nombre comercial que quieres administrar.</p>
+                        <form id="negocioCreateForm" class="row g-3">
+                            <div class="col-12">
+                                <input type="text" name="nombre" class="campo" placeholder="Ej. Barberia Paquito"
+                                    minlength="2" maxlength="150" required>
+                            </div>
+                            <div class="col-12 d-grid d-sm-flex">
+                                <button type="submit" class="btn boton-marca">Crear negocio</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="cuerpo-panel">
+                    <div id="businessList" class="lista"></div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-4">
+                <div class="panel" id="serviciosPanel">
+                    <div class="cabecera-panel">
+                        <div class="etiqueta-superior">Panel de servicios</div>
+                        <h2 class="titulo-panel">Servicios ligados a tu negocio activo</h2>
+                        <p class="texto-panel">Selecciona un negocio y gestiona sus servicios sin depender de IDs
+                            escritos a mano.</p>
+                    </div>
+                    <div class="herramientas-panel">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-7">
+                                <select id="businessSelector" class="selector-campo" aria-label="Seleccionar negocio">
+                                    <option value="">Selecciona un negocio para cargar servicios</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-5 d-grid d-md-flex justify-content-md-end">
+                                <button type="button" id="refreshServicesButton"
+                                    class="btn btn-outline-dark rounded-pill px-4">Actualizar lista</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cuerpo-panel">
+                        <div class="tarjeta-formulario mb-4">
+                            <h3 class="h5 fw-bold mb-2">Nuevo servicio</h3>
+                            <p class="texto-ayuda mb-3">Se añadirá al negocio que tengas seleccionado.</p>
+                            <form id="servicioCreateForm" class="row g-3">
+                                <input type="hidden" name="negocio_id" id="servicioCreateBusinessId">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">Nombre del servicio</label>
+                                    <input type="text" name="nombre" class="campo" placeholder="Ej. Corte premium"
+                                        minlength="2" maxlength="150" required>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label">Duracion (min)</label>
+                                    <input type="number" name="duracion" class="campo" placeholder="Duracion en minutos"
+                                        min="1" required>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label">Precio base</label>
+                                    <input type="number" name="precio_base" class="campo"
+                                        placeholder="Precio base (opcional)" step="0.01" min="0" max="999999.99">
+                                </div>
+                                <div class="col-12 d-grid d-sm-flex">
+                                    <button type="submit" class="btn boton-marca">Crear servicio</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="serviceList" class="lista"></div>
+                    </div>
+                </div>
+                <div class="panel-ayuda">
+                    <div class="etiqueta-superior">Guía rápida</div>
+                    <h2 class="titulo-panel fs-4">Gestión del negocio activo</h2>
+                    <p class="texto-ayuda mb-3">Selecciona un negocio para revisar sus servicios, disponibilidad y citas desde el panel.</p>
+                    <ul class="mb-0 text-secondary">
+                        <li>Los servicios se guardan siempre en el negocio seleccionado.</li>
+                        <li>La disponibilidad define los horarios que se pueden reservar.</li>
+                        <li>Las citas se filtran por negocio y fecha para trabajar mas rapido.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendario simple de disponibilidad y citas -->
+        <section class="espacio-trabajo">
+            <div class="panel" id="disponibilidadPanel">
+                <div class="cabecera-panel">
+                    <div class="etiqueta-superior">Disponibilidad</div>
+                    <h2 class="titulo-panel">Calendario base del negocio</h2>
+                    <p class="texto-panel">Define los tramos de horario disponibles para el negocio seleccionado.</p>
+                </div>
+                <div class="disposicion-editor-disponibilidad">
+                    <div class="principal-disponibilidad">
+                        <div class="herramientas-panel">
+                            <div class="tarjeta-formulario">
+                        <form id="disponibilidadCreateForm" class="row g-3">
+                            <input type="hidden" name="negocio_id" id="disponibilidadNegocioId">
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Dia</label>
+                                <select name="dia_semana" class="selector-campo" required>
+                                    <option value="0">Lunes</option>
+                                    <option value="1">Martes</option>
+                                    <option value="2">Miércoles</option>
+                                    <option value="3">Jueves</option>
+                                    <option value="4">Viernes</option>
+                                    <option value="5">Sábado</option>
+                                    <option value="6">Domingo</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Hora inicio</label>
+                                <input type="text" name="hora_inicio" id="horaInicioDisponibilidad" class="campo"
+                                    placeholder="09:00" required>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label">Hora fin</label>
+                                <input type="text" name="hora_fin" id="horaFinDisponibilidad" class="campo"
+                                    placeholder="14:00" required>
+                            </div>
+                            <div class="col-12 d-grid d-sm-flex">
+                                <button type="submit" class="btn boton-marca">Guardar disponibilidad</button>
+                            </div>
+                        </form>
+                            </div>
+                        </div>
+                        <div class="cuerpo-panel">
+                            <div id="listaDisponibilidad" class="lista"></div>
+                        </div>
+                    </div>
+                    <aside class="lateral-disponibilidad">
+                    <div class="resumen-disponibilidad">
+                        <div class="cabecera-resumen-disponibilidad">
+                            <div>
+                                <h3 class="h6 fw-bold mb-1">Resumen semanal</h3>
+                                <p class="texto-ayuda mb-0">Capacidad configurada por día para el negocio activo.</p>
+                            </div>
+                            <strong id="weeklyAvailabilityHours">0 h/semana</strong>
+                        </div>
+                        <div id="weeklyAvailabilitySummary" class="cuadricula-resumen-semanal"></div>
+                    </div>
+                    <div class="plantillas-disponibilidad">
+                        <div class="cabecera-resumen-disponibilidad">
+                            <div>
+                                <h3 class="h6 fw-bold mb-1">Plantillas rápidas</h3>
+                                <p class="texto-ayuda mb-0">Rellena el formulario con horarios habituales y guardalos.</p>
+                            </div>
+                        </div>
+                        <div class="acciones-plantillas">
+                            <button type="button" class="boton-chip boton-plantilla-disponibilidad" data-day="0" data-start="09:00" data-end="14:00">Lunes mañana</button>
+                            <button type="button" class="boton-chip boton-plantilla-disponibilidad" data-day="0" data-start="09:00" data-end="18:00">Jornada completa</button>
+                            <button type="button" class="boton-chip boton-plantilla-disponibilidad" data-day="5" data-start="10:00" data-end="14:00">Sábado mañana</button>
+                        </div>
+                    </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="panel" id="citasPanel">
+                <div class="cabecera-panel">
+                    <div class="etiqueta-superior">Citas</div>
+                    <h2 class="titulo-panel">Calendario de reservas</h2>
+                    <p class="texto-panel">Crea y revisa citas del negocio seleccionado con fecha y hora.</p>
+                </div>
+                <div class="herramientas-panel">
+                    <div class="tarjeta-formulario mb-3">
+                        <form id="citaCreateForm" class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Servicio</label>
+                                <select name="servicio_id" id="selectorServicioCita" class="selector-campo"
+                                    required></select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Fecha</label>
+                                <input type="text" name="fecha" id="fechaCita" class="campo"
+                                    placeholder="Selecciona fecha" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Hora inicio</label>
+                                <input type="text" name="hora_inicio" id="horaInicioCita" class="campo"
+                                    placeholder="10:00" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Estado</label>
+                                <select name="estado" class="selector-campo">
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Cliente</label>
+                                <input type="text" name="cliente_nombre" class="campo" minlength="2" maxlength="100"
+                                    required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label">Email cliente</label>
+                                <input type="email" name="cliente_email" class="campo" required>
+                            </div>
+                            <div class="col-12 d-grid d-sm-flex">
+                                <button type="submit" class="btn boton-marca">Crear cita</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="tarjeta-formulario">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-12 col-md-8">
+                                <label class="form-label">Filtrar por fecha</label>
+                                <input type="text" id="filtroFechaCitas" class="campo" placeholder="Todas las fechas">
+                            </div>
+                            <div class="col-12 col-md-4 d-grid">
+                                <button type="button" id="botonRecargarCitas" class="btn btn-outline-dark">Ver
+                                    citas</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cuerpo-panel">
+                    <div id="listaCitas" class="lista"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Plantilla HTML para tarjetas de negocio -->
+    <template id="businessCardTemplate">
+        <article class="elemento-lista">
+            <div class="cabecera-elemento">
+                <div>
+                    <h3 class="titulo-elemento"></h3>
+                    <p class="subtitulo-elemento"></p>
+                </div>
+                <span class="insignia-suave"></span>
+            </div>
+            <form class="formulario-editar-negocio row g-2 align-items-end">
+                <input type="hidden" name="id">
+                <div class="col-12 col-md-8">
+                    <label class="form-label small fw-semibold mb-1">Renombrar negocio</label>
+                    <input type="text" name="nombre" class="campo" minlength="2" maxlength="150" required>
+                </div>
+                <div class="col-12 col-md-4 d-grid">
+                    <button type="submit" class="btn btn-outline-dark rounded-pill">Guardar</button>
+                </div>
+            </form>
+            <div class="acciones-elemento">
+                <button type="button" class="boton-chip boton-seleccionar-negocio">Gestionar servicios</button>
+                <button type="button" class="boton-chip peligro boton-eliminar-negocio">Eliminar</button>
+            </div>
+        </article>
+    </template>
+
+    <!-- Plantilla HTML para tarjetas de servicio -->
+    <template id="serviceCardTemplate">
+        <article class="elemento-lista">
+            <div class="cabecera-elemento">
+                <div>
+                    <h3 class="titulo-elemento"></h3>
+                    <p class="subtitulo-elemento"></p>
+                </div>
+                <span class="insignia-suave"></span>
+            </div>
+            <form class="formulario-editar-servicio row g-2 align-items-end">
+                <input type="hidden" name="id">
+                <input type="hidden" name="negocio_id">
+                <div class="col-12 col-lg-5">
+                    <label class="form-label small fw-semibold mb-1">Nombre del servicio</label>
+                    <input type="text" name="nombre" class="campo" minlength="2" maxlength="150" required>
+                </div>
+                <div class="col-12 col-lg-2">
+                    <label class="form-label small fw-semibold mb-1">Duracion</label>
+                    <input type="number" name="duracion" class="campo" min="1" required>
+                </div>
+                <div class="col-12 col-lg-2">
+                    <label class="form-label small fw-semibold mb-1">Precio base</label>
+                    <input type="number" name="precio_base" class="campo" step="0.01" min="0" max="999999.99">
+                </div>
+                <div class="col-12 col-lg-3 d-grid">
+                    <button type="submit" class="btn btn-outline-dark rounded-pill">Guardar</button>
+                </div>
+            </form>
+            <div class="acciones-elemento">
+                <button type="button" class="boton-chip peligro boton-eliminar-servicio">Eliminar</button>
+            </div>
+        </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./js/validaciones.js?v=20260518"></script>
+    <script src="./js/core.js?v=20260519-1"></script>
+    <script src="./js/users_admin_module.js?v=20260518"></script>
+    <script src="./js/panel_owner.js?v=20260519-1"></script>
+</body>
+
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Citas | Negocios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/dashboard.css?v=20260519-6">
+</head>
+
+<body class="pagina-negocios">
+    <div class="contenedor-panel">
+        <nav class="navbar navbar-expand-lg barra-superior px-3 px-lg-4">
+            <div class="container-fluid px-0">
+                <a class="navbar-brand d-flex align-items-center gap-3 fw-semibold" href="./dashboard.html">
+                    <span class="marca-logo">SC</span>
+                    <span>SaaS Citas<small class="d-block fw-normal opacity-75">Panel propietario</small></span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false"
+                    aria-label="Mostrar navegación">
+                    <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="dashboardNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 navegacion-propietario">
+                        <li class="nav-item d-none" id="adminGlobalNavItem"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./admin_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" viewBox="0 0 16 16">
+                                    <path
+                                        d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5 2.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0zm3 2a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0zm3-2a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0z" />
+                                </svg><span>Admin global</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./dashboard.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" class="bi bi-house" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z" />
+                                </svg><span>Resumen</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./negocios.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" class="bi bi-ui-checks-grid" viewBox="0 0 16 16">
+                                    <path
+                                        d="M2 10h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm9-9h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-3zm0-10a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2h-3zM2 9a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H2zm7 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3zM0 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm5.354.854a.5.5 0 1 0-.708-.708L3 3.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0l2-2z" />
+                                </svg><span>Negocios</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./servicios_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" class="bi bi-ui-checks-grid" viewBox="0 0 16 16">
+                                    <path
+                                        d="M2 10h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm9-9h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 9a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-3zm0-10a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2h-3zM2 9a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H2zm7 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3zM0 2a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm5.354.854a.5.5 0 1 0-.708-.708L3 3.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0l2-2z" />
+                                </svg><span>Servicios</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./disponibilidad_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+                                    <path
+                                        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5.5v-9a.5.5 0 0 1 .5.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" />
+                                    <path
+                                        d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+                                </svg><span>Disponibilidad</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./citas_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                    fill="currentColor" class="bi bi-calendar-plus" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 7a.5.5 0 0 1 .5.5V9H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V10H6a.5.5 0 0 1 0-1h1.5V7.5A.5.5 0 0 1 8 7z" />
+                                    <path
+                                        d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z" />
+                                </svg><span>Citas</span></a></li>
+                        <li class="nav-item"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./estadisticas_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+                                    <path
+                                        d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5.5v-9a.5.5 0 0 1 .5.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z" />
+                                    <path
+                                        d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+                                </svg><span>Estadísticas</span></a></li>
+                        <li class="nav-item d-none" id="usuariosNavItem"><a class="nav-link enlace-propietario d-flex align-items-center gap-2"
+                                href="./usuarios_panel.html"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                                    height="15" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                                    <path fill-rule="evenodd"
+                                        d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                                </svg><span>Usuarios</span></a></li>
+                    </ul>
+                    <div class="d-flex flex-wrap align-items-center gap-2 acciones-propietario">
+                        <span class="navbar-text small usuario-propietario" id="navbarUser">Cargando sesión...</span>
+                        <a href="./index.html" id="accessButton" class="btn boton-pildora-claro btn-sm">Acceso</a>
+                        <button type="button" id="logoutButton" class="btn boton-pildora-claro btn-sm">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="introduccion-modulo">
+            <h1>Negocios</h1>
+            <p>Gestiona solo tus negocios: crea, renombra, selecciona el activo y elimina cuando haga falta.</p>
+        </section>
+
+        <section class="cuadricula-cabecera" id="top">
+            <aside class="d-grid gap-3">
+                <section class="tarjeta-resumen">
+                    <div class="etiqueta-resumen">Total de negocios</div>
+                    <div class="valor-resumen" id="businessCount">0</div>
+                    <p class="texto-ayuda mb-0">Negocios creados en tu cuenta.</p>
+                </section>
+                <section class="tarjeta-resumen">
+                    <div class="etiqueta-resumen">Resultados visibles</div>
+                    <div class="valor-resumen" id="businessFilteredCount">0</div>
+                    <p class="texto-ayuda mb-0">Cantidad segun buscador y orden.</p>
+                </section>
+                <section class="tarjeta-resumen">
+                    <div class="etiqueta-resumen">Negocio activo</div>
+                    <div class="valor-resumen fs-3" id="selectedBusinessName">Ninguno</div>
+                    <select id="businessSelectorTop" class="selector-campo mb-2" aria-label="Seleccionar negocio activo">
+                        <option value="">Selecciona un negocio</option>
+                    </select>
+                    <p class="texto-ayuda mb-0" id="selectedBusinessMeta">Usaremos este negocio por defecto en las demás
+                        pestanas.</p>
+                </section>
+            </aside>
+        </section>
+
+        <div id="statusBanner" class="aviso" role="status" aria-live="polite"></div>
+
+        <section class="espacio-trabajo">
+            <div class="panel" id="negociosPanel">
+                <div class="cabecera-panel">
+                    <div class="etiqueta-superior">Panel de negocios</div>
+                    <h2 class="titulo-panel">Administra tus negocios</h2>
+                    <p class="texto-panel">Crea nuevos, edita nombres y elige cuál quedará como activo.</p>
+                </div>
+                <div class="herramientas-panel">
+                    <div class="tarjeta-formulario mb-3">
+                        <h3 class="h5 fw-bold mb-2">Nuevo negocio</h3>
+                        <p class="texto-ayuda mb-3">Añade los datos base para identificar el negocio desde el inicio.</p>
+                        <form id="negocioCreateForm" class="row g-3" enctype="multipart/form-data">
+                            <div class="col-12 col-lg-8">
+                                <input type="text" name="nombre" class="campo" placeholder="Ej. Barbería Centro"
+                                    minlength="2" maxlength="150" required>
+                            </div>
+                            <div class="col-12 col-lg-4 d-grid">
+                                <button type="submit" class="btn boton-marca">Crear negocio</button>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" name="direccion" class="campo" placeholder="Dirección (opcional)"
+                                    maxlength="200">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <input type="text" name="horario_general" class="campo"
+                                    placeholder="Horario general (opcional). Ej. L-V 09:00-20:00" maxlength="120">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="selector-imagen-negocio">
+                                    <span class="vista-imagen-negocio">
+                                        <img class="imagen-vista-negocio" alt="Vista previa del negocio">
+                                    </span>
+                                    <span class="contenido-imagen-negocio">
+                                        <strong>Imagen del negocio</strong>
+                                        <small>JPG, PNG o WEBP. Max. 2 MB.</small>
+                                        <span class="subida-imagen-negocio">
+                                            <span class="boton-imagen-negocio">Seleccionar imagen</span>
+                                            <span class="archivo-imagen-negocio">Ningún archivo seleccionado</span>
+                                            <input type="file" name="imagen" accept="image/jpeg,image/png,image/webp">
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-formulario">
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-7">
+                                <label for="businessSearchInput" class="form-label fw-semibold mb-1">Buscar
+                                    negocio</label>
+                                <input id="businessSearchInput" type="text" class="campo"
+                                    placeholder="Buscar por nombre">
+                            </div>
+                            <div class="col-12 col-lg-5">
+                                <label for="businessSortSelect" class="form-label fw-semibold mb-1">Ordenar por</label>
+                                <select id="businessSortSelect" class="selector-campo">
+                                    <option value="recent">Mas recientes</option>
+                                    <option value="oldest">Mas antiguos</option>
+                                    <option value="name_asc">Nombre A-Z</option>
+                                    <option value="name_desc">Nombre Z-A</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cuerpo-panel">
+                    <div id="businessList" class="lista"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="cabecera-panel">
+                    <div class="etiqueta-superior">Negocio activo</div>
+                    <h2 class="titulo-panel">Perfil operativo</h2>
+                    <p class="texto-panel">Resumen rapido del negocio que estas gestionando ahora.</p>
+                </div>
+                <div class="cuerpo-panel">
+                    <article class="perfil-negocio-activo">
+                        <img id="activeBusinessImage" class="imagen-negocio-activo" alt="Imagen del negocio activo">
+                        <div class="datos-negocio-activo">
+                            <span class="insignia-suave" id="activeBusinessBadge">Sin negocio activo</span>
+                            <h3 id="activeBusinessProfileName">Selecciona un negocio</h3>
+                            <p id="activeBusinessProfileMeta">El perfil se actualizara cuando marques un negocio como activo.</p>
+                        </div>
+                    </article>
+                    <div class="cuadricula-perfil-negocio">
+                        <div class="dato-perfil-negocio">
+                            <span>Dirección</span>
+                            <strong id="activeBusinessAddress">Sin dirección</strong>
+                        </div>
+                        <div class="dato-perfil-negocio">
+                            <span>Horario</span>
+                            <strong id="activeBusinessHours">Sin horario</strong>
+                        </div>
+                    </div>
+                    <div class="cuadricula-acciones-negocio">
+                        <a class="btn btn-outline-dark" href="./servicios_panel.html">Servicios</a>
+                        <a class="btn btn-outline-dark" href="./disponibilidad_panel.html">Disponibilidad</a>
+                        <a class="btn btn-outline-dark" href="./citas_panel.html">Citas</a>
+                    </div>
+                    <div class="reclamo-premium">
+                        <div>
+                            <strong>Grafica semanal de citas</strong>
+                            <p>Disponible en Estadisticas para analizar volumen, tendencias y horas fuertes.</p>
+                        </div>
+                        <a class="boton-chip" href="./estadisticas_panel.html">Ver premium</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <template id="businessCardTemplate">
+        <article class="elemento-lista">
+            <div class="cabecera-elemento">
+                <img class="miniatura-negocio" alt="Imagen del negocio">
+                <div>
+                    <h3 class="titulo-elemento"></h3>
+                    <p class="subtitulo-elemento"></p>
+                </div>
+                <span class="insignia-suave"></span>
+            </div>
+            <form class="formulario-editar-negocio row g-2 align-items-end" enctype="multipart/form-data">
+                <input type="hidden" name="id">
+                <div class="col-12 col-md-8">
+                    <label class="form-label small fw-semibold mb-1">Nombre del negocio</label>
+                    <input type="text" name="nombre" class="campo" minlength="2" maxlength="150" required>
+                </div>
+                <div class="col-12 col-md-4 d-grid">
+                    <button type="submit" class="btn btn-outline-dark rounded-pill">Guardar</button>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small fw-semibold mb-1">Dirección</label>
+                    <input type="text" name="direccion" class="campo" maxlength="200"
+                        placeholder="Dirección (opcional)">
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label small fw-semibold mb-1">Horario general</label>
+                    <input type="text" name="horario_general" class="campo" maxlength="120"
+                        placeholder="Ej. L-V 09:00-20:00">
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label small fw-semibold mb-1">Imagen del negocio</label>
+                    <label class="subida-imagen-negocio compact">
+                        <span class="boton-imagen-negocio">Seleccionar imagen</span>
+                        <span class="archivo-imagen-negocio">Ningún archivo seleccionado</span>
+                        <input type="file" name="imagen" accept="image/jpeg,image/png,image/webp">
+                    </label>
+                </div>
+            </form>
+            <div class="acciones-elemento">
+                <button type="button" class="boton-chip boton-seleccionar-negocio">Marcar como activo</button>
+                <button type="button" class="boton-chip peligro boton-eliminar-negocio">Eliminar</button>
+            </div>
+        </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/validaciones.js?v=20260518"></script>
+    <script src="./js/core.js?v=20260519-1"></script>
+    <script src="./js/negocios_page.js?v=20260518"></script>
+</body>
+
+</html>
+
+
+
+

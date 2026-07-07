@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Citas | Cliente - Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="./css/reservas.css?v=20260526-contraste-1">
+</head>
+<body data-view="unica">
+    <div id="spaProgress" class="spa-progress" aria-hidden="true"></div>
+
+    <div class="shell" id="top">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-mark">RF</span>
+                <span class="brand-name">ReservaFácil</span>
+            </div>
+            <div class="header-actions">
+                <div class="avatar" aria-label="Avatar del usuario">
+                    <img id="avatarUsuarioImg" alt="Foto de usuario">
+                </div>
+                <span id="usuarioInfoTop" class="user-name-chip">Cliente</span>
+                <a id="adminGlobalLinkTop" href="./admin_panel.html" class="btn btn-outline-dark btn-sm d-none">Admin global</a>
+                <button id="themeToggleButton" type="button" class="theme-toggle-btn" aria-pressed="false" title="Cambiar modo">Oscuro</button>
+                <button id="logoutButton" type="button" class="btn btn-brand btn-sm logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <section class="hero welcome-card">
+            <h1 id="heroTitulo" class="h4 mb-1">Bienvenido, <span id="usuarioInfo">Cliente</span></h1>
+            <p id="heroTexto" class="mb-0">Reserva tu cita en segundos</p>
+        </section>
+
+        <div id="mensaje" class="alert d-none estado"></div>
+
+        <section class="panel" id="seleccionPanel">
+            <div class="panel-head">
+                <h2 class="panel-title">Buscador de reserva</h2>
+                <p class="panel-copy">Elige primero el negocio, despues el servicio y la fecha.</p>
+            </div>
+            <div class="panel-body">
+                <div class="mb-3 selector-box">
+                    <label class="form-label fw-bold">Negocio</label>
+                    <select id="selectorNegocio" class="form-select"></select>
+                </div>
+                <div class="mb-3 selector-box">
+                    <label class="form-label fw-bold">Servicio</label>
+                    <select id="selectorServicio" class="form-select"></select>
+                </div>
+                <div class="mb-3 selector-box">
+                    <label for="fechaReserva" class="form-label fw-bold">Fecha</label>
+                    <div class="date-picker-control">
+                        <span class="date-picker-icon" aria-hidden="true"></span>
+                        <input id="fechaReserva" name="fecha" type="text" class="form-control" placeholder="Selecciona una fecha" aria-describedby="fechaReservaAyuda" required>
+                    </div>
+                    <div id="fechaReservaAyuda" class="field-hint">Solo podrás elegir días con disponibilidad del negocio.</div>
+                </div>
+                <div class="negocio-card mb-3">
+                    <img id="negocioImagen" alt="Imagen del establecimiento">
+                    <div>
+                        <strong id="negocioNombreCard">Establecimiento</strong>
+                        <div id="negocioMetaCard" class="text-secondary small">Selecciona un negocio para ver detalles</div>
+                    </div>
+                </div>
+
+                <a id="irReservarBtn" class="btn btn-brand w-100 is-disabled-link" aria-disabled="true" href="#reservaPanel">Buscar disponibilidad</a>
+                <div id="listaDisponibilidad" class="lista-simple mt-3"></div>
+
+                <div class="d-none" aria-hidden="true">
+                    <span id="infoNegocioNombre"></span>
+                    <span id="infoNegocioDireccion"></span>
+                    <span id="infoNegocioHorario"></span>
+                    <span id="infoServicioNombre"></span>
+                    <span id="infoServicioDuracion"></span>
+                    <span id="infoServicioPrecio"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="reservaPanel">
+            <div class="panel-head">
+                <h2 class="panel-title">Reservar</h2>
+            </div>
+            <div class="panel-body">
+                <form id="formReserva" class="lista-simple">
+                    <input id="horaReserva" name="hora_inicio" type="hidden" required>
+                    <label class="form-label">Horas disponibles</label>
+                    <div id="listaHorasDisponibles" class="lista-simple horas-disponibles">
+                        <div class="text-secondary">Selecciona negocio, servicio y fecha para ver horas.</div>
+                    </div>
+                    <div class="mt-3">
+                        <label class="form-label">Hora seleccionada</label>
+                        <div id="horaSeleccionadaTexto" class="form-control hour-selected" aria-live="polite">Sin seleccionar</div>
+                    </div>
+                    <button type="submit" class="btn btn-brand w-100 mt-3">Reservar cita</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="panel" id="misReservasPanel">
+            <div class="panel-head">
+                <h2 class="panel-title">Mis próximas reservas</h2>
+            </div>
+            <div class="panel-body">
+                <div id="inicioProximaCita" class="lista-simple mb-3"></div>
+                <div id="inicioResumenEstados" class="workspace mb-3" style="grid-template-columns: repeat(3, 1fr);"></div>
+                <div id="listaMisReservas" class="lista-simple"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navegacion principal">
+        <a href="#top" class="active">Inicio</a>
+        <a href="#seleccionPanel">Servicios</a>
+        <a href="#reservaPanel">Reservar</a>
+        <a href="#misReservasPanel">Reservas</a>
+        <a id="adminGlobalLinkBottom" href="./admin_panel.html" class="d-none">Admin</a>
+        <a href="./perfil_cliente.html">Perfil</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/reservas.js?v=20260526-reservas-orden-1"></script>
+</body>
+</html>
+

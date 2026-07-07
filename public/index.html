@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Citas | Acceso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f6fb;
+            --surface: #ffffff;
+            --surface-2: #f9faff;
+            --text: #101828;
+            --muted: #667085;
+            --line: #e5e7ef;
+            --primary: #6d28d9;
+            --primary-2: #4f46e5;
+            --accent: #3b82f6;
+            --shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+            --page-bg: radial-gradient(circle at top left, #eef1ff 0%, var(--bg) 48%, #f8f9fd 100%);
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--page-bg);
+            font-family: 'Manrope', sans-serif;
+            color: var(--text);
+        }
+
+        .topbar {
+            background: linear-gradient(175deg, #111827 0%, #1f2937 28%, #312e81 100%);
+            border-radius: 20px;
+            min-height: 64px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 20px 40px rgba(17, 24, 39, .25);
+        }
+
+        .topbar .navbar-brand {
+            color: #f8f9ff;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #8b5cf6, #4f46e5);
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .auth-shell {
+            min-height: calc(100vh - 100px);
+        }
+
+        .auth-card {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .auth-hero {
+            background:
+                radial-gradient(circle at 18% 16%, rgba(139, 92, 246, 0.35), transparent 32%),
+                radial-gradient(circle at 92% 90%, rgba(59, 130, 246, 0.2), transparent 36%),
+                linear-gradient(165deg, #111827 0%, #1f2937 42%, #312e81 100%);
+            color: #fff;
+        }
+
+        .auth-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .auth-hero p {
+            color: #e6e7ff;
+        }
+
+        .auth-hero h1 {
+            line-height: 1.12;
+        }
+
+        .feature-list span {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.7rem;
+            opacity: 0.92;
+        }
+
+        .feature-list span::before {
+            content: "";
+            width: 0.5rem;
+            height: 0.5rem;
+            flex: 0 0 0.5rem;
+            border-radius: 999px;
+            background: #93c5fd;
+            box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.16);
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .proof-item {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 0.85rem;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .proof-item strong,
+        .proof-item span {
+            display: block;
+        }
+
+        .proof-item strong {
+            font-size: 1.35rem;
+            line-height: 1.1;
+        }
+
+        .proof-item span {
+            color: #d9dcff;
+            font-size: 0.86rem;
+            margin-top: 0.2rem;
+        }
+
+        .nav-pills .nav-link {
+            border-radius: 999px;
+            color: var(--primary-2);
+            font-weight: 600;
+        }
+
+        .nav-pills .nav-link.active {
+            background: linear-gradient(140deg, #8b5cf6, #6366f1);
+        }
+
+        .form-control {
+            border: 1px solid #d6dae6;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+        }
+
+        .form-control:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, .15);
+        }
+
+        .btn-brand {
+            background: linear-gradient(140deg, #8b5cf6, #6366f1);
+            border-color: #6366f1;
+            border-radius: 999px;
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+        }
+
+        .btn-brand:hover {
+            background: linear-gradient(140deg, #7c3aed, #4f46e5);
+            border-color: #4f46e5;
+        }
+
+        .response-box {
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+        }
+
+        .text-secondary {
+            color: var(--muted) !important;
+        }
+
+        .auth-copy {
+            max-width: 30rem;
+        }
+
+        @media (max-width: 575.98px) {
+            .proof-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container pt-3">
+        <nav class="navbar topbar px-3 px-lg-4">
+            <div class="container-fluid px-0">
+                <a class="navbar-brand d-flex align-items-center gap-3 fw-semibold" href="./index.html">
+                    <span class="brand-mark">SC</span>
+                    <span>SaaS Citas<small class="d-block fw-normal opacity-75">Acceso de usuarios</small></span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="container auth-shell d-flex align-items-center py-4 py-lg-5">
+        <div class="row justify-content-center w-100">
+            <div class="col-12 col-lg-10">
+                <div class="card auth-card">
+                    <div class="row g-0">
+                        <div class="col-lg-5 auth-hero p-4 p-md-5 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="auth-badge mb-3">Gestión de reservas</span>
+                                <h1 class="display-6 fw-bold mb-3">Agenda, clientes y servicios en un solo panel</h1>
+                                <p class="mb-0">Accede a tu espacio para organizar citas sin complicarte.</p>
+                            </div>
+
+                            <div class="feature-list mt-3">
+                                <span>Servicios y horarios claros.</span>
+                                <span>Reservas sin solapamientos.</span>
+                                <span>Panel listo para el día a día.</span>
+                            </div>
+
+                            <div class="proof-grid mt-4">
+                                <div class="proof-item">
+                                    <strong>24/7</strong>
+                                    <span>Reservas disponibles.</span>
+                                </div>
+                                <div class="proof-item">
+                                    <strong>1 panel</strong>
+                                    <span>Todo centralizado.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7 bg-white p-4 p-md-5">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+                                <div class="auth-copy">
+                                    <h2 class="h3 mb-1">Accede a tu cuenta</h2>
+                                    <p class="text-secondary mb-0">Entra o crea tu cuenta para empezar.</p>
+                                </div>
+                            </div>
+
+                            <ul class="nav nav-pills mb-3" id="authTabs" role="tablist">
+                                <li class="nav-item me-2" role="presentation">
+                                    <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-pane" type="button" role="tab" aria-controls="login-pane" aria-selected="true">
+                                        Iniciar sesión
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#register-pane" type="button" role="tab" aria-controls="register-pane" aria-selected="false">
+                                        Registrarse
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content" id="authTabsContent">
+                                <div class="tab-pane fade show active" id="login-pane" role="tabpanel" aria-labelledby="login-tab" tabindex="0">
+                                    <form id="loginForm">
+                                        <div class="mb-3">
+                                            <label for="loginEmail" class="form-label">Email</label>
+                                            <input id="loginEmail" type="email" name="email" class="form-control" placeholder="propietario@email.com" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="loginPassword" class="form-label">Contraseña</label>
+                                            <input id="loginPassword" type="password" name="password" class="form-control" minlength="8" placeholder="Mínimo 8 caracteres" required>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-brand text-white w-100">Entrar</button>
+                                    </form>
+                                </div>
+
+                                <div class="tab-pane fade" id="register-pane" role="tabpanel" aria-labelledby="register-tab" tabindex="0">
+                                    <form id="registerForm">
+                                        <div class="mb-3">
+                                            <label for="registerNombre" class="form-label">Nombre</label>
+                                            <input id="registerNombre" type="text" name="nombre" class="form-control" minlength="2" maxlength="100" placeholder="Nombre del propietario" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="registerUsername" class="form-label">Nombre de usuario</label>
+                                            <input id="registerUsername" type="text" name="username" class="form-control" minlength="5" maxlength="50" placeholder="Mínimo 5 caracteres" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="registerRol" class="form-label">Tipo de usuario</label>
+                                            <select id="registerRol" name="rol" class="form-control" required>
+                                                <option value="cliente">Usuario que reserva</option>
+                                                <option value="propietario">Propietario de negocio</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="registerEmail" class="form-label">Email</label>
+                                            <input id="registerEmail" type="email" name="email" class="form-control" placeholder="propietario@email.com" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="registerPassword" class="form-label">Contraseña</label>
+                                            <input id="registerPassword" type="password" name="password" class="form-control" minlength="8" placeholder="Mínimo 8 caracteres" required>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-brand text-white w-100">Crear cuenta</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div id="message" class="mt-4 alert d-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const messageDiv = document.getElementById('message');
+        const renderResponse = (data, ok) => {
+            messageDiv.textContent = data.message || 'Respuesta recibida';
+            messageDiv.className = `mt-4 alert ${ok ? 'alert-success' : 'alert-danger'}`;
+        };
+
+        const sendRequest = async (url, options = {}) => {
+            const response = await fetch(url, {
+                credentials: 'same-origin',
+                ...options
+            });
+
+            const texto = await response.text();
+            let data = {};
+
+            try {
+                const textoLimpio = (texto || '').replace(/^\uFEFF+/, '');
+                data = textoLimpio ? JSON.parse(textoLimpio) : {};
+            } catch (error) {
+                data = {
+                    status: 'error',
+                    message: 'El servidor no devolvio JSON valido.',
+                    error: texto.slice(0, 300)
+                };
+            }
+
+            renderResponse(data, response.ok);
+            return { response, data };
+        };
+
+        const redirigirSegunRol = (rol) => {
+            if (rol === 'propietario' || rol === 'admin') {
+                window.location.href = './dashboard.html';
+                return;
+            }
+
+            window.location.href = './cliente_inicio.html';
+        };
+
+        const comprobarSesion = async () => {
+            try {
+                const response = await fetch('../api/auth/session.php', {
+                    credentials: 'same-origin'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.data && (data.data.rol === 'propietario' || data.data.rol === 'admin')) {
+                        window.location.href = './dashboard.html';
+                    } else {
+                        window.location.href = './cliente_inicio.html';
+                    }
+                }
+            } catch (error) {
+                // Si falla la comprobacion seguimos mostrando el acceso.
+            }
+        };
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const email = (formData.get('email') || '').toString();
+            const password = (formData.get('password') || '').toString();
+
+            try {
+                const { response } = await sendRequest('../api/auth/register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const loginData = new FormData();
+                loginData.append('email', email);
+                loginData.append('password', password);
+
+                const { response: loginResponse, data: loginRespuesta } = await sendRequest('../api/auth/login.php', {
+                    method: 'POST',
+                    body: loginData
+                });
+
+                if (loginResponse.ok) {
+                    redirigirSegunRol(loginRespuesta?.data?.rol || '');
+                }
+            } catch (error) {
+                renderResponse({
+                    status: 'error',
+                    message: 'No se pudo completar el registro.',
+                    error: error.message
+                }, false);
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            try {
+                const { response, data } = await sendRequest('../api/auth/login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    redirigirSegunRol(data?.data?.rol || '');
+                }
+            } catch (error) {
+                renderResponse({
+                    status: 'error',
+                    message: 'No se pudo completar el login.',
+                    error: error.message
+                }, false);
+            }
+        });
+
+        comprobarSesion();
+    </script>
+</body>
+
+</html>
+
+
+
+

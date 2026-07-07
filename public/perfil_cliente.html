@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Citas | Mi Perfil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/reservas.css?v=20260526-contraste-1">
+</head>
+<body>
+    <div class="shell" id="top">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-mark">RF</span>
+                <span class="brand-name">Mi Perfil</span>
+            </div>
+            <div class="header-actions">
+                <div class="avatar" aria-label="Avatar del usuario">
+                    <img id="avatarUsuarioImg" alt="Foto de usuario">
+                </div>
+                <span id="usuarioInfoTop" class="user-name-chip">Cliente</span>
+                <button id="themeToggleButton" type="button" class="theme-toggle-btn" aria-pressed="false" title="Cambiar modo">Oscuro</button>
+                <button id="logoutButton" type="button" class="btn btn-brand btn-sm logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <div id="mensaje" class="alert d-none estado"></div>
+
+        <section class="panel" id="perfilPanel">
+            <div class="panel-head">
+                <h1 class="panel-title">Editar perfil</h1>
+                <p class="panel-copy">Actualiza tus datos personales y foto</p>
+            </div>
+            <div class="panel-body">
+                <form id="perfilForm" class="lista-simple" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Foto de perfil</label>
+                        <input id="perfilAvatarFile" name="avatar" type="file" class="form-control" accept="image/png,image/jpeg,image/webp">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre</label>
+                        <input id="perfilNombre" name="nombre" type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Username</label>
+                        <input id="perfilUsername" name="username" type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input id="perfilEmail" name="email" type="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Teléfono</label>
+                        <input id="perfilTelefono" name="telefono" type="tel" class="form-control" placeholder="+34 600 000 000">
+                    </div>
+                    <button type="submit" class="btn btn-brand w-100">Guardar perfil</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navegacion principal">
+        <a href="./cliente_inicio.html">Inicio</a>
+        <a href="./cliente_inicio.html#seleccionPanel">Servicios</a>
+        <a href="./cliente_inicio.html#reservaPanel">Reservar</a>
+        <a href="./cliente_inicio.html#misReservasPanel">Reservas</a>
+        <a href="#top" class="active">Perfil</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/perfil_cliente.js?v=20260518-2"></script>
+</body>
+</html>
